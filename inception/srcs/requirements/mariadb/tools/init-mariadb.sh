@@ -33,6 +33,10 @@ fi
 mkdir -p "$RUNTIME_DIR"
 chown -R mysql:mysql "$RUNTIME_DIR"
 
+# Ensure data dir is writable by mysql
+mkdir -p "$DATA_DIR"
+chown -R mysql:mysql "$DATA_DIR"
+
 # check if db allready exists
 if [ ! -d "$DATA_DIR/mysql" ]; then
 
