@@ -1,0 +1,11 @@
+secrets/*
+srcs/.env
+
+# Logs
+*.log
+
+# for git to keep the dir secrets, even if its empty. To not del it needs to be kept
+# and not ignored (ignore all in secrets except .gitkeep)
+!secrets/.gitkeep
+
+.vscode/

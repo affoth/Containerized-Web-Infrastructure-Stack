@@ -1,0 +1,15 @@
+#used at runtime
+#which IP address MariaDB listens on
+#where the database files are stored
+#socket and port behavior
+#basic server settings
+#50-server.cnf is named that way because it is a MariaDB server configuration file (server.cnf)
+# loaded in numeric order (50) from the config directory.
+
+[mysqld]
+user = mysql
+datadir = /var/lib/mysql
+socket = /run/mysqld/mysqld.sock
+port = 3306
+bind-address = 0.0.0.0
+skip-networking = 0
