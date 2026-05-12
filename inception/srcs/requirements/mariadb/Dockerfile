@@ -11,7 +11,8 @@ RUN apt-get update \
 COPY conf/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
 COPY tools/init-mariadb.sh /usr/local/bin/init-mariadb.sh
 
-RUN chmod +x /usr/local/bin/init-mariadb.sh \
+RUN chmod 644 /etc/mysql/mariadb.conf.d/50-server.cnf \
+    && chmod +x /usr/local/bin/init-mariadb.sh \
     && mkdir -p /run/mysqld /var/lib/mysql \
     && chown -R mysql:mysql /run/mysqld /var/lib/mysql
 

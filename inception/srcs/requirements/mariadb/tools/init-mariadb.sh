@@ -48,6 +48,8 @@ if [ ! -d "$DATA_DIR/mysql" ]; then
 	 --datadir="$DATA_DIR" \
 	 #>/dev/null
 
+fi
+
 #Reload privileges.
 #Set the MariaDB root password.
 #Create the WordPress database.
@@ -55,19 +57,17 @@ if [ ! -d "$DATA_DIR/mysql" ]; then
 #Allow that user to manage only the WordPress database.
 #Reload privileges again.
 
-	mariadbd \
-	--user=mysql \
-	--datadir="$DATA_DIR" \
-	--bootstrap <<-SQL
-		FLUSH PRIVILEGES;
-		ALTER USER 'root'@'localhost' IDENTIFIED BY '$DB_ROOT_PASSWORD';
-		CREATE DATABASE IF NOT EXISTS \`$DB\`;
-		CREATE USER IF NOT EXISTS '$DB_USER'@'%' IDENTIFIED BY '$DB_PASSWORD';
-		GRANT ALL PRIVILEGES ON \`$DB\`.* TO '$DB_USER'@'%';
-		FLUSH PRIVILEGES;
+mariadbd \
+--user=mysql \
+--datadir="$DATA_DIR" \
+--bootstrap <<-SQL
+	FLUSH PRIVILEGES;
+	ALTER USER 'root'@'localhost' IDENTIFIED BY '$DB_ROOT_PASSWORD';
+	CREATE DATABASE IF NOT EXISTS \`$DB\`;
+	CREATE USER IF NOT EXISTS '$DB_USER'@'%' IDENTIFIED BY '$DB_PASSWORD';
+	GRANT ALL PRIVILEGES ON \`$DB\`.* TO '$DB_USER'@'%';
+	FLUSH PRIVILEGES;
 SQL
-
-fi
 
 exec "$@"
 
