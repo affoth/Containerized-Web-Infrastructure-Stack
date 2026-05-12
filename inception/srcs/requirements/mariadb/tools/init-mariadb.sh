@@ -19,13 +19,13 @@ if [ -z "$DB_ROOT_PASSWORD" ]; then
 	exit 1
 fi
 
-if [ -z "${MYSQL_DATABASE:-}" ]; then
-	echo "MYSQL_DATABASE is not set" >&2
+if [ -z "${DB:-}" ]; then
+	echo "DB is not set" >&2
 	exit 1
 fi
 
-if [ -z "${MYSQL_USER:-}" ]; then
-	echo "MYSQL_USER is not set" >&2
+if [ -z "${DB_USER:-}" ]; then
+	echo "DB_USER is not set" >&2
 	exit 1
 fi
 
@@ -61,9 +61,9 @@ if [ ! -d "$DATA_DIR/mysql" ]; then
 	--bootstrap <<-SQL
 		FLUSH PRIVILEGES;
 		ALTER USER 'root'@'localhost' IDENTIFIED BY '$DB_ROOT_PASSWORD';
-		CREATE DATABASE IF NOT EXISTS \`$MYSQL_DATABASE\`;
-		CREATE USER IF NOT EXISTS '$MYSQL_USER'@'%' IDENTIFIED BY '$DB_PASSWORD';
-		GRANT ALL PRIVILEGES ON \`$MYSQL_DATABASE\`.* TO '$MYSQL_USER'@'%';
+		CREATE DATABASE IF NOT EXISTS \`$DB\`;
+		CREATE USER IF NOT EXISTS '$DB_USER'@'%' IDENTIFIED BY '$DB_PASSWORD';
+		GRANT ALL PRIVILEGES ON \`$DB\`.* TO '$DB_USER'@'%';
 		FLUSH PRIVILEGES;
 SQL
 
