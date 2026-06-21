@@ -23,7 +23,7 @@ This document explains how to set up, build, and operate the Inception stack fro
 	- DOMAIN_NAME=yourlogin.42.fr
 	- DATA_PATH=/home/yourlogin/data
 	- DB, DB_USER, and WordPress variables
-3. Create credentials in secrets/:
+3. Create credentials in secrets or run create_secrets.sh to generate:
 	- db_password.txt
 	- db_root_password.txt
 	- wp_admin_password.txt
